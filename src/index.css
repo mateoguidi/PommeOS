@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --color-accent: #0a84ff;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-label: var(--label);
+  --color-label-secondary: var(--label-secondary);
+  --color-separator: var(--separator);
+  --color-titlebar: var(--titlebar);
+}
+
+:root {
+  --surface: #ffffff;
+  --surface-secondary: #f2f2f7;
+  --label: #1d1d1f;
+  --label-secondary: rgb(60 60 67 / 0.6);
+  --separator: rgb(60 60 67 / 0.18);
+  --titlebar: #ececec;
+  --glass-bg: rgb(246 246 246 / 0.6);
+  --glass-border: rgb(255 255 255 / 0.45);
+  --glass-blur: 24px;
+  --menu-bg: rgb(246 246 246 / 0.985);
+  --status-bar-height: calc(env(safe-area-inset-top) + 2.75rem);
+}
+
+.dark {
+  --surface: #1e1e1e;
+  --surface-secondary: #000000;
+  --label: #f5f5f7;
+  --label-secondary: rgb(235 235 245 / 0.6);
+  --separator: rgb(84 84 88 / 0.5);
+  --titlebar: #2c2c2e;
+  --glass-bg: rgb(40 40 40 / 0.55);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --menu-bg: rgb(40 40 40 / 0.985);
+}
+
+@utility glass {
+  background-color: var(--glass-bg);
+  border: 0.5px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #000;
+  color: var(--label);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.font-inter {
+  --font-sans: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+}
+.font-inter body {
+  font-optical-sizing: auto;
+  letter-spacing: -0.006em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
