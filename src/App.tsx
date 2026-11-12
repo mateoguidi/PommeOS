@@ -1,17 +1,22 @@
 import { useDevice } from '@/core/device'
 import { useApplyLanguage } from '@/core/i18n'
 import { useApplyTheme } from '@/core/theme'
-import { Wallpaper } from '@/ui/Wallpaper'
+import { lazy, Suspense } from 'react'
+
+const MacShell = lazy(() => import('@/shells/macos/MacShell'))
 
 export default function App() {
   useApplyTheme()
   useApplyLanguage()
   const os = useDevice()
 
+  if (os === 'ios') {
+    return <div className="grid h-dvh place-items-center bg-black text-white">The iOS version is coming soon.</div>
+  }
+
   return (
-    <main className="relative isolate grid h-dvh place-items-center text-white">
-      <Wallpaper />
-      <h1 className="text-2xl font-semibold drop-shadow">PommeOS · {os === 'ios' ? 'iOS' : 'macOS'}</h1>
-    </main>
+    <Suspense fallback={<div className="h-dvh bg-black" />}>
+      <MacShell />
+    </Suspense>
   )
 }
