@@ -15,6 +15,15 @@ export const apps = [
     window: { width: 320, height: 580, resizable: false, minimalTitlebar: true },
     listed: false,
   },
+  {
+    id: 'settings',
+    name: { en: 'Settings', fr: 'Réglages' },
+    icon: { background: 'linear-gradient(180deg, #b7bcc6, #6e737d)', glyph: 'sliders' },
+    component: lazy(() => import('@/apps/settings/Settings')),
+    platforms: both,
+    dock: both,
+    window: { width: 600, height: 460, minWidth: 460, minHeight: 360, resizable: false },
+  },
 ] as const satisfies readonly AppDefinition[]
 
 export type AppId = (typeof apps)[number]['id']

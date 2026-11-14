@@ -34,6 +34,16 @@ const en = {
   'about.skills': 'Skills',
   'about.contact': 'Contact Me…',
   'about.rights': '© {year} {name}. All rights reserved.',
+
+  'settings.appearance': 'Appearance',
+  'settings.wallpaper': 'Wallpaper',
+  'settings.interface': 'Interface',
+  'settings.language': 'Language',
+  'settings.auto': 'Auto',
+  'settings.light': 'Light',
+  'settings.dark': 'Dark',
+
+  'settings.sounds': 'Sound effects',
 }
 
 export type MessageKey = keyof typeof en
@@ -74,6 +84,16 @@ const fr: Record<MessageKey, string> = {
   'about.skills': 'Compétences',
   'about.contact': 'Me contacter…',
   'about.rights': '© {year} {name}. Tous droits réservés.',
+
+  'settings.appearance': 'Apparence',
+  'settings.wallpaper': 'Fond d’écran',
+  'settings.interface': 'Interface',
+  'settings.language': 'Langue',
+  'settings.auto': 'Auto',
+  'settings.light': 'Clair',
+  'settings.dark': 'Sombre',
+
+  'settings.sounds': 'Effets sonores',
 }
 
 export const messages = { en, fr }
