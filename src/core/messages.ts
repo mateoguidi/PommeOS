@@ -25,6 +25,11 @@ const en = {
   'menu.zoom': 'Zoom',
   'menu.bringAllToFront': 'Bring All to Front',
 
+  'window.close': 'Close',
+  'window.minimize': 'Minimize',
+  'window.zoom': 'Zoom',
+  'window.restore': 'Restore',
+
   'about.location': 'Location',
   'about.skills': 'Skills',
   'about.contact': 'Contact Me…',
@@ -59,6 +64,11 @@ const fr: Record<MessageKey, string> = {
   'menu.minimize': 'Placer dans le Dock',
   'menu.zoom': 'Réduire/agrandir',
   'menu.bringAllToFront': 'Tout ramener au premier plan',
+
+  'window.close': 'Fermer',
+  'window.minimize': 'Réduire',
+  'window.zoom': 'Agrandir',
+  'window.restore': 'Restaurer',
 
   'about.location': 'Localisation',
   'about.skills': 'Compétences',

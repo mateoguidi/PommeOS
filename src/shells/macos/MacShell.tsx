@@ -1,8 +1,14 @@
+import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
+import { setAppLauncher } from '@/core/apps/launch'
 import { Wallpaper } from '@/ui/Wallpaper'
+import { Desktop } from './Desktop'
+import { useDesktop } from './store'
 import { MenuBar } from './MenuBar'
 
 export default function MacShell() {
+  useEffect(() => setAppLauncher((id) => useDesktop.getState().open(id)), [])
+
   return (
     <MotionConfig reducedMotion="user">
       <div
@@ -14,6 +20,7 @@ export default function MacShell() {
       >
         <Wallpaper />
         <MenuBar />
+        <Desktop />
       </div>
     </MotionConfig>
   )
