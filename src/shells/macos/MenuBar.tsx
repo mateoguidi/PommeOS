@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { getApp, type AppId } from '@/core/apps/registry'
-import { useT } from '@/core/i18n'
+import { languages, useT } from '@/core/i18n'
+import { useSettings } from '@/core/store/settings'
 import { motion } from 'motion/react'
 import { Glyph } from '@/ui/Glyph'
-import { focusItem, type MenuEntry } from '@/ui/menu'
+import { focusItem, useContextMenu, type MenuEntry } from '@/ui/menu'
 import { MenuItems } from '@/ui/MenuItems'
+import { shortcutLabel } from './shortcuts'
 import { useDesktop } from './store'
 
 interface MenuDefinition {
@@ -19,7 +21,8 @@ function useMenus(): MenuDefinition[] {
   const windows = useDesktop((s) => s.windows)
   const focusedId = useDesktop((s) => s.focusedId)
   const overview = useDesktop((s) => s.overview)
-  const { open, close, minimize, toggleMaximize, tile, setOverview, restoreAll } = useDesktop.getState()
+  const { open, close, minimize, toggleMaximize, tile, setOverview, restoreAll, restart, lock, sleep, shutDown } =
+    useDesktop.getState()
 
   const focusedApp = focusedId ? getApp(focusedId) : undefined
   const focusedWindow = windows.find((w) => w.id === focusedId)
@@ -34,7 +37,17 @@ function useMenus(): MenuDefinition[] {
       id: 'site',
       label: <Glyph name="apple" className="size-3.5" fill="currentColor" stroke="none" />,
       ariaLabel: t('menu.site'),
-      items: [{ label: t('menu.aboutSite'), onSelect: () => open('about') }],
+      items: [
+        { label: t('menu.aboutSite'), onSelect: () => open('about') },
+        'separator',
+        { label: t('menu.settings'), shortcut: shortcutLabel(','), onSelect: () => open('settings') },
+        'separator',
+        { label: t('menu.sleep'), onSelect: sleep },
+        { label: t('menu.restart'), onSelect: restart },
+        { label: t('menu.shutDown'), onSelect: shutDown },
+        'separator',
+        { label: t('menu.lockScreen'), onSelect: lock },
+      ],
     },
     {
       id: 'app',
@@ -44,9 +57,10 @@ function useMenus(): MenuDefinition[] {
         ? [
             {
               label: t('menu.hideApp', { app: appName }),
+              shortcut: shortcutLabel('H'),
               onSelect: withFocused(minimize),
             },
-            { label: t('menu.quitApp', { app: appName }), onSelect: withFocused(close) },
+            { label: t('menu.quitApp', { app: appName }), shortcut: shortcutLabel('Q'), onSelect: withFocused(close) },
           ]
         : [{ label: t('menu.aboutSite'), onSelect: () => open('about') }],
     },
@@ -56,6 +70,7 @@ function useMenus(): MenuDefinition[] {
       items: [
         {
           label: t('menu.closeWindow'),
+          shortcut: shortcutLabel('W'),
           disabled: !focusedApp,
           onSelect: withFocused(close),
         },
@@ -67,6 +82,7 @@ function useMenus(): MenuDefinition[] {
       items: [
         {
           label: focusedWindow?.maximized ? t('menu.exitFullScreen') : t('menu.enterFullScreen'),
+          shortcut: shortcutLabel('F'),
           disabled: !canZoom,
           onSelect: withFocused(toggleMaximize),
         },
@@ -78,6 +94,7 @@ function useMenus(): MenuDefinition[] {
       items: [
         {
           label: t('menu.minimize'),
+          shortcut: shortcutLabel('M'),
           disabled: !focusedApp,
           onSelect: withFocused(minimize),
         },
@@ -85,16 +102,18 @@ function useMenus(): MenuDefinition[] {
         'separator',
         {
           label: t('menu.tileLeft'),
+          shortcut: shortcutLabel('←'),
           disabled: !canZoom,
           onSelect: withFocused((id) => tile(id, 'left')),
         },
         {
           label: t('menu.tileRight'),
+          shortcut: shortcutLabel('→'),
           disabled: !canZoom,
           onSelect: withFocused((id) => tile(id, 'right')),
         },
         'separator',
-        { label: t('menu.missionControl'), onSelect: () => setOverview(!overview) },
+        { label: t('menu.missionControl'), shortcut: shortcutLabel('↑'), onSelect: () => setOverview(!overview) },
         { label: t('menu.bringAllToFront'), disabled: windows.length === 0, onSelect: restoreAll },
         ...(windows.length > 0 ? (['separator'] as const) : []),
         ...windows.map((w) => ({
@@ -119,6 +138,36 @@ function MenuPopup({ menu, onClose }: { menu: MenuDefinition; onClose: () => voi
     >
       <MenuItems items={menu.items} onClose={onClose} />
     </motion.ul>
+  )
+}
+
+function LanguageMenu() {
+  const { t, language } = useT()
+  const setLanguage = useSettings((s) => s.setLanguage)
+  const showMenu = useContextMenu((s) => s.show)
+  const current = languages.find((l) => l.value === language)
+
+  return (
+    <button
+      type="button"
+      aria-haspopup="menu"
+      aria-label={t('menu.language', { language: current?.label ?? language })}
+      onClick={(e) => {
+        const box = e.currentTarget.getBoundingClientRect()
+        showMenu(
+          { clientX: box.left, clientY: box.bottom + 4 },
+          t('settings.language'),
+          languages.map((l) => ({
+            label: l.label,
+            checked: l.value === language,
+            onSelect: () => setLanguage(l.value),
+          })),
+        )
+      }}
+      className="rounded-[4px] border border-current/60 px-1 text-[10px] leading-[14px] font-semibold transition-colors duration-100 hover:bg-black/10 dark:hover:bg-white/15"
+    >
+      {current?.short}
+    </button>
   )
 }
 
@@ -193,6 +242,10 @@ export function MenuBar() {
             {openId === menu.id && <MenuPopup menu={menu} onClose={() => setOpenId(null)} />}
           </div>
         ))}
+      </div>
+
+      <div className="flex h-full items-center gap-2 px-1">
+        <LanguageMenu />
       </div>
     </header>
   )
