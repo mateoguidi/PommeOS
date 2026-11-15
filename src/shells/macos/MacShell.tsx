@@ -2,13 +2,16 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
 import { setAppLauncher } from '@/core/apps/launch'
 import { Wallpaper } from '@/ui/Wallpaper'
+import { AppSwitcher } from './AppSwitcher'
 import { ContextMenu } from '@/ui/ContextMenu'
 import { Desktop } from './Desktop'
 import { useDesktop } from './store'
 import { Dock } from './Dock'
+import { useWindowShortcuts } from './shortcuts'
 import { MenuBar } from './MenuBar'
 
 export default function MacShell() {
+  useWindowShortcuts()
   useEffect(() => setAppLauncher((id) => useDesktop.getState().open(id)), [])
 
   return (
@@ -25,6 +28,7 @@ export default function MacShell() {
         <Desktop />
         <Dock />
         <ContextMenu />
+        <AppSwitcher />
       </div>
     </MotionConfig>
   )
