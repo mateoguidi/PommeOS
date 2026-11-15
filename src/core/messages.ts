@@ -30,6 +30,12 @@ const en = {
   'window.zoom': 'Zoom',
   'window.restore': 'Restore',
 
+  'dock.label': 'Dock',
+  'dock.running': '{app}, open',
+  'dock.show': 'Show',
+  'dock.hide': 'Hide',
+  'dock.quit': 'Quit',
+
   'about.location': 'Location',
   'about.skills': 'Skills',
   'about.contact': 'Contact Me…',
@@ -79,6 +85,12 @@ const fr: Record<MessageKey, string> = {
   'window.minimize': 'Réduire',
   'window.zoom': 'Agrandir',
   'window.restore': 'Restaurer',
+
+  'dock.label': 'Dock',
+  'dock.running': '{app}, ouvert',
+  'dock.show': 'Afficher',
+  'dock.hide': 'Masquer',
+  'dock.quit': 'Quitter',
 
   'about.location': 'Localisation',
   'about.skills': 'Compétences',

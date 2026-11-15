@@ -2,8 +2,10 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
 import { setAppLauncher } from '@/core/apps/launch'
 import { Wallpaper } from '@/ui/Wallpaper'
+import { ContextMenu } from '@/ui/ContextMenu'
 import { Desktop } from './Desktop'
 import { useDesktop } from './store'
+import { Dock } from './Dock'
 import { MenuBar } from './MenuBar'
 
 export default function MacShell() {
@@ -21,6 +23,8 @@ export default function MacShell() {
         <Wallpaper />
         <MenuBar />
         <Desktop />
+        <Dock />
+        <ContextMenu />
       </div>
     </MotionConfig>
   )
