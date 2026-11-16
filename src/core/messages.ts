@@ -49,6 +49,12 @@ const en = {
   'dock.hide': 'Hide',
   'dock.quit': 'Quit',
 
+  'resume.download': 'Download',
+  'resume.label': "{name}'s resume",
+  'resume.noViewer': "This browser can't show PDFs inline.",
+  'resume.downloadInstead': 'Download the resume instead',
+  'resume.missing': "The resume isn't available right now.",
+
   'about.location': 'Location',
   'about.skills': 'Skills',
   'about.contact': 'Contact Me…',
@@ -117,6 +123,12 @@ const fr: Record<MessageKey, string> = {
   'dock.show': 'Afficher',
   'dock.hide': 'Masquer',
   'dock.quit': 'Quitter',
+
+  'resume.download': 'Télécharger',
+  'resume.label': 'CV de {name}',
+  'resume.noViewer': 'Ce navigateur ne peut pas afficher les PDF.',
+  'resume.downloadInstead': 'Télécharger le CV à la place',
+  'resume.missing': 'Le CV n’est pas disponible pour le moment.',
 
   'about.location': 'Localisation',
   'about.skills': 'Compétences',

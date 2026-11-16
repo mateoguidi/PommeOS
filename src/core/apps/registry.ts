@@ -16,6 +16,15 @@ export const apps = [
     listed: false,
   },
   {
+    id: 'resume',
+    name: { en: 'Resume', fr: 'CV' },
+    icon: { background: 'linear-gradient(180deg, #f5f5f7, #c9ccd3)', glyph: 'document', color: '#5b5f66' },
+    component: lazy(() => import('@/apps/resume/Resume')),
+    platforms: both,
+    dock: ['macos'],
+    window: { width: 620, height: 760, minWidth: 420, minHeight: 400 },
+  },
+  {
     id: 'settings',
     name: { en: 'Settings', fr: 'Réglages' },
     icon: { background: 'linear-gradient(180deg, #b7bcc6, #6e737d)', glyph: 'sliders' },
@@ -30,7 +39,7 @@ export type AppId = (typeof apps)[number]['id']
 
 const registry: readonly AppDefinition[] = apps
 
-export const desktopAppIds: readonly AppId[] = []
+export const desktopAppIds: readonly AppId[] = ['resume']
 
 export const getApp = (id: AppId): AppDefinition | undefined => registry.find((app) => app.id === id)
 
