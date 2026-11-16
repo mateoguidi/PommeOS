@@ -34,6 +34,15 @@ export const apps = [
     window: { width: 620, height: 520, minWidth: 420, minHeight: 360 },
   },
   {
+    id: 'notes',
+    name: 'Notes',
+    icon: { background: 'linear-gradient(180deg, #fff3b0, #ffd23f)', glyph: 'note', color: '#7a5b00' },
+    component: lazy(() => import('@/apps/notes/Notes')),
+    platforms: both,
+    dock: ['macos'],
+    window: { width: 760, height: 500, minWidth: 480, minHeight: 320 },
+  },
+  {
     id: 'settings',
     name: { en: 'Settings', fr: 'Réglages' },
     icon: { background: 'linear-gradient(180deg, #b7bcc6, #6e737d)', glyph: 'sliders' },

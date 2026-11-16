@@ -68,6 +68,16 @@ const en = {
   'settings.light': 'Light',
   'settings.dark': 'Dark',
 
+  'notes.new': 'New Note',
+  'notes.delete': 'Delete Note',
+  'notes.list': 'Notes',
+  'notes.untitled': 'New Note',
+  'notes.noText': 'No additional text',
+  'notes.empty': 'No notes',
+  'notes.editor': 'Note',
+  'notes.welcome':
+    'Welcome to Notes\nWrite anything here. Notes are saved in this browser only, so nobody else can see them.',
+
   'mail.newMessage': 'New Message',
   'mail.send': 'Send',
   'mail.to': 'To:',
@@ -153,6 +163,16 @@ const fr: Record<MessageKey, string> = {
   'settings.auto': 'Auto',
   'settings.light': 'Clair',
   'settings.dark': 'Sombre',
+
+  'notes.new': 'Nouvelle note',
+  'notes.delete': 'Supprimer la note',
+  'notes.list': 'Notes',
+  'notes.untitled': 'Nouvelle note',
+  'notes.noText': 'Aucun texte supplémentaire',
+  'notes.empty': 'Aucune note',
+  'notes.editor': 'Note',
+  'notes.welcome':
+    'Bienvenue dans Notes\nÉcrivez ce que vous voulez ici. Les notes sont enregistrées uniquement dans ce navigateur : personne d’autre ne peut les voir.',
 
   'mail.newMessage': 'Nouveau message',
   'mail.send': 'Envoyer',
