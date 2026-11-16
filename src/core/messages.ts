@@ -68,6 +68,17 @@ const en = {
   'settings.light': 'Light',
   'settings.dark': 'Dark',
 
+  'mail.newMessage': 'New Message',
+  'mail.send': 'Send',
+  'mail.to': 'To:',
+  'mail.subject': 'Subject:',
+  'mail.body': 'Message',
+  'mail.hint': 'Send opens Gmail in a new tab with this message ready to go.',
+  'mail.otherApp': 'Use another mail app',
+  'mail.opened': 'Your message is ready in Gmail.',
+
+  'notify.mailTitle': 'Message ready in Gmail',
+  'notify.mailBody': 'Check the new tab, then press Send.',
   'settings.sounds': 'Sound effects',
 }
 
@@ -143,6 +154,17 @@ const fr: Record<MessageKey, string> = {
   'settings.light': 'Clair',
   'settings.dark': 'Sombre',
 
+  'mail.newMessage': 'Nouveau message',
+  'mail.send': 'Envoyer',
+  'mail.to': 'À :',
+  'mail.subject': 'Objet :',
+  'mail.body': 'Message',
+  'mail.hint': 'Envoyer ouvre Gmail dans un nouvel onglet avec ce message prêt à partir.',
+  'mail.otherApp': 'Utiliser une autre app de messagerie',
+  'mail.opened': 'Votre message est prêt dans Gmail.',
+
+  'notify.mailTitle': 'Message prêt dans Gmail',
+  'notify.mailBody': 'Ouvrez le nouvel onglet, puis appuyez sur Envoyer.',
   'settings.sounds': 'Effets sonores',
 }
 

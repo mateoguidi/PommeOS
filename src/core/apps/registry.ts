@@ -25,6 +25,15 @@ export const apps = [
     window: { width: 620, height: 760, minWidth: 420, minHeight: 400 },
   },
   {
+    id: 'mail',
+    name: 'Mail',
+    icon: { background: 'linear-gradient(180deg, #5ab8ff, #1a73e8)', glyph: 'send' },
+    component: lazy(() => import('@/apps/mail/Mail')),
+    platforms: both,
+    dock: both,
+    window: { width: 620, height: 520, minWidth: 420, minHeight: 360 },
+  },
+  {
     id: 'settings',
     name: { en: 'Settings', fr: 'Réglages' },
     icon: { background: 'linear-gradient(180deg, #b7bcc6, #6e737d)', glyph: 'sliders' },
