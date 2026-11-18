@@ -78,6 +78,12 @@ const en = {
   'notes.welcome':
     'Welcome to Notes\nWrite anything here. Notes are saved in this browser only, so nobody else can see them.',
 
+  'calendar.today': 'Today',
+  'calendar.previous': 'Previous month',
+  'calendar.next': 'Next month',
+  'calendar.noEvents': 'No events',
+  'calendar.birthday': '{name}’s birthday',
+
   'mail.newMessage': 'New Message',
   'mail.send': 'Send',
   'mail.to': 'To:',
@@ -173,6 +179,12 @@ const fr: Record<MessageKey, string> = {
   'notes.editor': 'Note',
   'notes.welcome':
     'Bienvenue dans Notes\nÉcrivez ce que vous voulez ici. Les notes sont enregistrées uniquement dans ce navigateur : personne d’autre ne peut les voir.',
+
+  'calendar.today': 'Aujourd’hui',
+  'calendar.previous': 'Mois précédent',
+  'calendar.next': 'Mois suivant',
+  'calendar.noEvents': 'Aucun événement',
+  'calendar.birthday': 'Anniversaire de {name}',
 
   'mail.newMessage': 'Nouveau message',
   'mail.send': 'Envoyer',

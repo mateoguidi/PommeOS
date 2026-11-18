@@ -43,6 +43,15 @@ export const apps = [
     window: { width: 760, height: 500, minWidth: 480, minHeight: 320 },
   },
   {
+    id: 'calendar',
+    name: { en: 'Calendar', fr: 'Calendrier' },
+    icon: { background: 'linear-gradient(180deg, #ffffff, #e9e9ee)', glyph: 'calendar', color: '#ff3b30' },
+    component: lazy(() => import('@/apps/calendar/Calendar')),
+    platforms: both,
+    dock: ['macos'],
+    window: { width: 820, height: 560, minWidth: 520, minHeight: 400 },
+  },
+  {
     id: 'settings',
     name: { en: 'Settings', fr: 'Réglages' },
     icon: { background: 'linear-gradient(180deg, #b7bcc6, #6e737d)', glyph: 'sliders' },
