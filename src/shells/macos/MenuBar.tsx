@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { profile } from '@/content/profile'
 import { getApp, type AppId } from '@/core/apps/registry'
 import { languages, useT } from '@/core/i18n'
+import { openUrl } from '@/core/links'
 import { useSettings } from '@/core/store/settings'
 import { motion } from 'motion/react'
 import { Glyph } from '@/ui/Glyph'
 import { focusItem, useContextMenu, type MenuEntry } from '@/ui/menu'
 import { MenuItems } from '@/ui/MenuItems'
 import { shortcutLabel } from './shortcuts'
+import { StatusMenus } from './StatusMenus'
 import { useDesktop } from './store'
 
 interface MenuDefinition {
@@ -121,6 +124,14 @@ function useMenus(): MenuDefinition[] {
           checked: w.id === focusedId,
           onSelect: () => open(w.id),
         })),
+      ],
+    },
+    {
+      id: 'help',
+      label: t('menu.help'),
+      items: [
+        { label: t('menu.contactMe'), onSelect: () => open('mail') },
+        { label: t('menu.githubProfile'), onSelect: () => openUrl(profile.links.github) },
       ],
     },
   ]
@@ -246,6 +257,7 @@ export function MenuBar() {
 
       <div className="flex h-full items-center gap-2 px-1">
         <LanguageMenu />
+        <StatusMenus />
       </div>
     </header>
   )
