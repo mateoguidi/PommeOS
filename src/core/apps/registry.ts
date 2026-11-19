@@ -52,6 +52,15 @@ export const apps = [
     window: { width: 820, height: 560, minWidth: 520, minHeight: 400 },
   },
   {
+    id: 'calculator',
+    name: { en: 'Calculator', fr: 'Calculette' },
+    icon: { background: 'linear-gradient(180deg, #5a5a60, #1c1c1e)', glyph: 'calculator', color: '#ff9f0a' },
+    component: lazy(() => import('@/apps/calculator/Calculator')),
+    platforms: both,
+    dock: [],
+    window: { width: 240, height: 400, resizable: false, minimalTitlebar: true },
+  },
+  {
     id: 'settings',
     name: { en: 'Settings', fr: 'Réglages' },
     icon: { background: 'linear-gradient(180deg, #b7bcc6, #6e737d)', glyph: 'sliders' },

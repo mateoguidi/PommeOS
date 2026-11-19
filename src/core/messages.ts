@@ -117,6 +117,9 @@ const en = {
   'mail.otherApp': 'Use another mail app',
   'mail.opened': 'Your message is ready in Gmail.',
 
+  'calc.delete': 'Delete',
+  'calc.error': 'Error',
+  'calc.result': 'Result',
   'notify.mailTitle': 'Message ready in Gmail',
   'notify.mailBody': 'Check the new tab, then press Send.',
   'settings.sounds': 'Sound effects',
@@ -243,6 +246,9 @@ const fr: Record<MessageKey, string> = {
   'mail.otherApp': 'Utiliser une autre app de messagerie',
   'mail.opened': 'Votre message est prêt dans Gmail.',
 
+  'calc.delete': 'Effacer',
+  'calc.error': 'Erreur',
+  'calc.result': 'Résultat',
   'notify.mailTitle': 'Message prêt dans Gmail',
   'notify.mailBody': 'Ouvrez le nouvel onglet, puis appuyez sur Envoyer.',
   'settings.sounds': 'Effets sonores',
