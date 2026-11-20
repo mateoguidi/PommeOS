@@ -52,6 +52,15 @@ export const apps = [
     window: { width: 820, height: 560, minWidth: 520, minHeight: 400 },
   },
   {
+    id: 'photos',
+    name: 'Photos',
+    icon: { background: 'linear-gradient(180deg, #ffffff, #eef0f4)', glyph: 'image', color: '#ff2d55' },
+    component: lazy(() => import('@/apps/photos/Photos')),
+    platforms: both,
+    dock: ['macos'],
+    window: { width: 900, height: 600, minWidth: 520, minHeight: 380 },
+  },
+  {
     id: 'calculator',
     name: { en: 'Calculator', fr: 'Calculette' },
     icon: { background: 'linear-gradient(180deg, #5a5a60, #1c1c1e)', glyph: 'calculator', color: '#ff9f0a' },

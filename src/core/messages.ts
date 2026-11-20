@@ -108,6 +108,15 @@ const en = {
 
   'spotlight.label': 'Spotlight',
 
+  'photos.library': 'Library',
+  'photos.albums': 'Albums',
+  'photos.allPhotos': 'All Photos',
+  'photos.count': '{count} photos',
+  'photos.one': '1 photo',
+  'photos.previous': 'Previous photo',
+  'photos.next': 'Next photo',
+  'photos.close': 'Close',
+
   'mail.newMessage': 'New Message',
   'mail.send': 'Send',
   'mail.to': 'To:',
@@ -236,6 +245,15 @@ const fr: Record<MessageKey, string> = {
   'wifi.limited': 'Ce navigateur ne partage pas les détails de la connexion.',
 
   'spotlight.label': 'Spotlight',
+
+  'photos.library': 'Photothèque',
+  'photos.albums': 'Albums',
+  'photos.allPhotos': 'Toutes les photos',
+  'photos.count': '{count} photos',
+  'photos.one': '1 photo',
+  'photos.previous': 'Photo précédente',
+  'photos.next': 'Photo suivante',
+  'photos.close': 'Fermer',
 
   'mail.newMessage': 'Nouveau message',
   'mail.send': 'Envoyer',
