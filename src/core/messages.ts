@@ -117,6 +117,11 @@ const en = {
   'photos.next': 'Next photo',
   'photos.close': 'Close',
 
+  'games.library': 'Library',
+  'games.play': 'Play',
+  'games.back': 'Back to Library',
+  'games.newTab': 'Open in New Tab',
+
   'mail.newMessage': 'New Message',
   'mail.send': 'Send',
   'mail.to': 'To:',
@@ -254,6 +259,11 @@ const fr: Record<MessageKey, string> = {
   'photos.previous': 'Photo précédente',
   'photos.next': 'Photo suivante',
   'photos.close': 'Fermer',
+
+  'games.library': 'Bibliothèque',
+  'games.play': 'Jouer',
+  'games.back': 'Retour à la bibliothèque',
+  'games.newTab': 'Ouvrir dans un nouvel onglet',
 
   'mail.newMessage': 'Nouveau message',
   'mail.send': 'Envoyer',

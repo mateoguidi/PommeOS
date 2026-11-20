@@ -61,6 +61,15 @@ export const apps = [
     window: { width: 900, height: 600, minWidth: 520, minHeight: 380 },
   },
   {
+    id: 'games',
+    name: { en: 'Games', fr: 'Jeux' },
+    icon: { background: 'linear-gradient(180deg, #5f5f6b, #26262d)', glyph: 'gamepad' },
+    component: lazy(() => import('@/apps/games/Games')),
+    platforms: both,
+    dock: ['macos'],
+    window: { width: 1000, height: 680, minWidth: 560, minHeight: 420 },
+  },
+  {
     id: 'calculator',
     name: { en: 'Calculator', fr: 'Calculette' },
     icon: { background: 'linear-gradient(180deg, #5a5a60, #1c1c1e)', glyph: 'calculator', color: '#ff9f0a' },
