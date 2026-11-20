@@ -70,6 +70,15 @@ export const apps = [
     window: { width: 1000, height: 680, minWidth: 560, minHeight: 420 },
   },
   {
+    id: 'textedit',
+    name: 'TextEdit',
+    icon: { background: 'linear-gradient(180deg, #ffffff, #dfe3ea)', glyph: 'pen', color: '#3b5bdb' },
+    component: lazy(() => import('@/apps/textedit/TextEdit')),
+    platforms: both,
+    dock: [],
+    window: { width: 620, height: 480, minWidth: 380, minHeight: 280 },
+  },
+  {
     id: 'calculator',
     name: { en: 'Calculator', fr: 'Calculette' },
     icon: { background: 'linear-gradient(180deg, #5a5a60, #1c1c1e)', glyph: 'calculator', color: '#ff9f0a' },

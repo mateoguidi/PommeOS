@@ -52,6 +52,9 @@ const en = {
   'dock.hide': 'Hide',
   'dock.quit': 'Quit',
 
+  'files.untitledFolder': 'untitled folder',
+  'files.untitledFile': 'untitled',
+
   'resume.download': 'Download',
   'resume.label': "{name}'s resume",
   'resume.noViewer': "This browser can't show PDFs inline.",
@@ -134,9 +137,19 @@ const en = {
   'calc.delete': 'Delete',
   'calc.error': 'Error',
   'calc.result': 'Result',
+  'files.copySuffix': 'copy',
   'notify.mailTitle': 'Message ready in Gmail',
   'notify.mailBody': 'Check the new tab, then press Send.',
   'settings.sounds': 'Sound effects',
+  'textedit.recent': 'Documents',
+  'textedit.new': 'New Document',
+  'textedit.none': 'No documents yet. Make one here, or with New Text File in Finder.',
+  'textedit.empty': 'Empty',
+  'textedit.font': 'Font',
+  'textedit.smaller': 'Smaller',
+  'textedit.bigger': 'Bigger',
+  'textedit.placeholder': 'Start typing…',
+  'textedit.count': '{words} words, {characters} characters',
 }
 
 export type MessageKey = keyof typeof en
@@ -194,6 +207,9 @@ const fr: Record<MessageKey, string> = {
   'dock.show': 'Afficher',
   'dock.hide': 'Masquer',
   'dock.quit': 'Quitter',
+
+  'files.untitledFolder': 'dossier sans titre',
+  'files.untitledFile': 'sans titre',
 
   'resume.download': 'Télécharger',
   'resume.label': 'CV de {name}',
@@ -277,9 +293,19 @@ const fr: Record<MessageKey, string> = {
   'calc.delete': 'Effacer',
   'calc.error': 'Erreur',
   'calc.result': 'Résultat',
+  'files.copySuffix': 'copie',
   'notify.mailTitle': 'Message prêt dans Gmail',
   'notify.mailBody': 'Ouvrez le nouvel onglet, puis appuyez sur Envoyer.',
   'settings.sounds': 'Effets sonores',
+  'textedit.recent': 'Documents',
+  'textedit.new': 'Nouveau document',
+  'textedit.none': 'Aucun document pour l’instant. Créez-en un ici, ou avec Nouveau fichier texte dans le Finder.',
+  'textedit.empty': 'Vide',
+  'textedit.font': 'Police',
+  'textedit.smaller': 'Plus petit',
+  'textedit.bigger': 'Plus grand',
+  'textedit.placeholder': 'Commencez à écrire…',
+  'textedit.count': '{words} mots, {characters} caractères',
 }
 
 export const messages = { en, fr }
