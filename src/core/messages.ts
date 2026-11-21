@@ -52,6 +52,15 @@ const en = {
   'dock.hide': 'Hide',
   'dock.quit': 'Quit',
 
+  'files.desktop': 'Desktop',
+  'files.applications': 'Applications',
+  'files.projects': 'Projects',
+  'files.documents': 'Documents',
+  'files.kind.folder': 'Folder',
+  'files.kind.app': 'Application',
+  'files.kind.document': '{ext} document',
+  'files.kind.project': 'Project',
+  'files.kind.text': 'Plain text document',
   'files.untitledFolder': 'untitled folder',
   'files.untitledFile': 'untitled',
 
@@ -73,6 +82,8 @@ const en = {
   'settings.auto': 'Auto',
   'settings.light': 'Light',
   'settings.dark': 'Dark',
+
+  'files.trash': 'Trash',
 
   'notes.new': 'New Note',
   'notes.delete': 'Delete Note',
@@ -208,6 +219,15 @@ const fr: Record<MessageKey, string> = {
   'dock.hide': 'Masquer',
   'dock.quit': 'Quitter',
 
+  'files.desktop': 'Bureau',
+  'files.applications': 'Applications',
+  'files.projects': 'Projets',
+  'files.documents': 'Documents',
+  'files.kind.folder': 'Dossier',
+  'files.kind.app': 'Application',
+  'files.kind.document': 'Document {ext}',
+  'files.kind.project': 'Projet',
+  'files.kind.text': 'Document texte',
   'files.untitledFolder': 'dossier sans titre',
   'files.untitledFile': 'sans titre',
 
@@ -229,6 +249,8 @@ const fr: Record<MessageKey, string> = {
   'settings.auto': 'Auto',
   'settings.light': 'Clair',
   'settings.dark': 'Sombre',
+
+  'files.trash': 'Corbeille',
 
   'notes.new': 'Nouvelle note',
   'notes.delete': 'Supprimer la note',
