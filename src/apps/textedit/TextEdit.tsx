@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useT } from '@/core/i18n'
 import { Glyph } from '@/ui/Glyph'
-import { createUntitled, isTrashed, useFiles, type UserItem } from '@/apps/files/store'
+import { createUntitled, isTrashed, revealInFinder, useFiles, type UserItem } from '@/apps/files/store'
 import { useTextEdit } from './store'
 
 type Font = 'sans' | 'serif' | 'mono'
@@ -127,6 +127,15 @@ export default function TextEdit() {
           className={`${toolButton} text-[15px] font-semibold`}
         >
           A
+        </button>
+        <button
+          type="button"
+          aria-label={t('desktop.showInFiles')}
+          title={t('desktop.showInFiles')}
+          onClick={() => revealInFinder(file.parentId)}
+          className={toolButton}
+        >
+          <Glyph name="folder" className="size-4" />
         </button>
       </div>
       <textarea

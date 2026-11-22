@@ -1,7 +1,10 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { launchApp } from '@/core/apps/launch'
 import { t } from '@/core/i18n'
+import { notify } from '@/core/notifications'
 import { playSound } from '@/core/sounds'
+import { openTextFile } from '@/apps/textedit/store'
 
 export interface UserItem {
   id: string
@@ -163,6 +166,25 @@ export function moveToTrash(ids: string[]) {
   playSound('trash')
 }
 
+export function confirmEmptyTrash() {
+  const count = useFiles.getState().items.filter((i) => i.parentId === TRASH_ID).length
+  if (count === 0 || !window.confirm(t('trash.confirmEmpty'))) return
+  useFiles.getState().emptyTrash()
+  playSound('trash')
+  notify({
+    appId: 'files',
+    title: t('trash.emptied'),
+    body: count === 1 ? t('files.item') : t('files.items', { count }),
+  })
+}
+
+export const useFinderNav = create<{ target: string | null }>()(() => ({ target: null }))
+
+export function revealInFinder(folderId: string) {
+  useFinderNav.setState({ target: folderId })
+  launchApp('files')
+}
+
 export function createUntitled(kind: UserItem['kind'], parentId: string, alsoTaken: string[] = []) {
   const { items, create } = useFiles.getState()
   const taken = [...alsoTaken, ...items.filter((i) => i.parentId === parentId).map((i) => i.name)]
@@ -190,4 +212,9 @@ export function pasteInto(parentId: string): string[] {
   move(clipboard.ids, parentId)
   setClipboard(null)
   return clipboard.ids
+}
+
+export function openItem(item: Pick<UserItem, 'id' | 'kind'>) {
+  if (item.kind === 'folder') revealInFinder(item.id)
+  else openTextFile(item.id)
 }

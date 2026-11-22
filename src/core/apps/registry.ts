@@ -6,6 +6,16 @@ const both = ['macos', 'ios'] as const
 
 export const apps = [
   {
+    id: 'files',
+    name: 'Finder',
+    iosName: { en: 'Files', fr: 'Fichiers' },
+    icon: { background: 'linear-gradient(180deg, #eef6ff, #a9d1ff)', glyph: 'drawer', color: '#1f6fe0' },
+    component: lazy(() => import('@/apps/files/Files')),
+    platforms: both,
+    dock: both,
+    window: { width: 860, height: 520, minWidth: 560, minHeight: 340 },
+  },
+  {
     id: 'about',
     name: { en: 'About Me', fr: 'À propos' },
     icon: { background: 'linear-gradient(180deg, #ffb36b, #ff6b4a)', glyph: 'user' },
