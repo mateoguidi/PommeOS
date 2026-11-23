@@ -106,6 +106,16 @@ export const apps = [
     dock: both,
     window: { width: 600, height: 460, minWidth: 460, minHeight: 360, resizable: false },
   },
+  {
+    id: 'trash',
+    name: { en: 'Trash', fr: 'Corbeille' },
+    icon: { background: 'linear-gradient(180deg, #f2f3f5, #c9ccd3)', glyph: 'trash', color: '#5b5f66' },
+    component: lazy(() => import('@/apps/trash/Trash')),
+    platforms: ['macos'],
+    dock: ['macos'],
+    listed: false,
+    window: { width: 720, height: 440, minWidth: 560, minHeight: 340 },
+  },
 ] as const satisfies readonly AppDefinition[]
 
 export type AppId = (typeof apps)[number]['id']

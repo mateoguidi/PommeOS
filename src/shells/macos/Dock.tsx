@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type DragEvent } from 'react'
 import {
   motion,
   useAnimate,
@@ -9,6 +9,7 @@ import {
   type MotionValue,
 } from 'motion/react'
 import { useShallow } from 'zustand/react/shallow'
+import { confirmEmptyTrash, DRAG_TYPE, moveToTrash, TRASH_ID, useFiles } from '@/apps/files/store'
 import { dockAppsFor, type AppId } from '@/core/apps/registry'
 import type { AppDefinition } from '@/core/apps/types'
 import { useT } from '@/core/i18n'
@@ -34,6 +35,21 @@ function DockItem({ app, pointerX, running, magnify }: DockItemProps) {
   const showMenu = useContextMenu((s) => s.show)
   const { t, pick } = useT()
   const name = pick(app.name)
+  const trashDrop =
+    app.id === 'trash'
+      ? {
+          'data-drop-folder': TRASH_ID,
+          onDragOver: (e: DragEvent) => {
+            if (!e.dataTransfer.types.includes(DRAG_TYPE)) return
+            e.preventDefault()
+            e.dataTransfer.dropEffect = 'move'
+          },
+          onDrop: (e: DragEvent) => {
+            e.preventDefault()
+            moveToTrash(e.dataTransfer.getData(DRAG_TYPE).split('\n').filter(Boolean))
+          },
+        }
+      : {}
 
   const distance = useTransform(pointerX, (x) => {
     const bounds = ref.current?.getBoundingClientRect()
@@ -61,16 +77,27 @@ function DockItem({ app, pointerX, running, magnify }: DockItemProps) {
           showMenu(
             e,
             name,
-            running
+            id === 'trash'
               ? [
-                  { label: t('dock.show'), onSelect: () => open(id) },
-                  { label: t('dock.hide'), onSelect: () => minimize(id) },
+                  { label: t('common.open'), onSelect: () => open(id) },
                   'separator',
-                  { label: t('dock.quit'), onSelect: () => close(id) },
+                  {
+                    label: t('trash.emptyAction'),
+                    disabled: !useFiles.getState().items.some((i) => i.parentId === TRASH_ID),
+                    onSelect: confirmEmptyTrash,
+                  },
                 ]
-              : [{ label: t('common.open'), onSelect: () => open(id) }],
+              : running
+                ? [
+                    { label: t('dock.show'), onSelect: () => open(id) },
+                    { label: t('dock.hide'), onSelect: () => minimize(id) },
+                    'separator',
+                    { label: t('dock.quit'), onSelect: () => close(id) },
+                  ]
+                : [{ label: t('common.open'), onSelect: () => open(id) }],
           )
         }}
+        {...trashDrop}
         style={magnify ? { width: size, height: size } : { width: BASE_SIZE, height: BASE_SIZE }}
         className="group relative rounded-[22.5%] outline-offset-4"
       >
@@ -91,8 +118,10 @@ function DockItem({ app, pointerX, running, magnify }: DockItemProps) {
 
 export function Dock() {
   const { t } = useT()
-  const apps = dockAppsFor('macos')
+  const apps = dockAppsFor('macos').filter((app) => app.id !== 'trash')
+  const trash = dockAppsFor('macos').find((app) => app.id === 'trash')
   const runningIds = useDesktop(useShallow((s) => s.windows.map((w) => w.id)))
+  const trashFull = useFiles((s) => s.items.some((i) => i.parentId === TRASH_ID))
   const pointerX = useMotionValue(Infinity)
   const magnify = !useReducedMotion()
 
@@ -114,6 +143,17 @@ export function Dock() {
               magnify={magnify}
             />
           ))}
+          {trash && (
+            <>
+              <li aria-hidden className="mx-0.5 h-10 w-px self-center bg-black/15 dark:bg-white/20" />
+              <DockItem
+                app={trashFull ? { ...trash, icon: { ...trash.icon, glyph: 'trashFull' } } : trash}
+                pointerX={pointerX}
+                running={runningIds.includes('trash')}
+                magnify={magnify}
+              />
+            </>
+          )}
         </ul>
       </nav>
     </footer>
