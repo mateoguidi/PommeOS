@@ -98,6 +98,15 @@ export const apps = [
     window: { width: 240, height: 400, resizable: false, minimalTitlebar: true },
   },
   {
+    id: 'terminal',
+    name: 'Terminal',
+    icon: { background: 'linear-gradient(180deg, #4a4a4f, #1c1c1e)', glyph: 'terminal' },
+    component: lazy(() => import('@/apps/terminal/Terminal')),
+    platforms: ['macos'],
+    dock: ['macos'],
+    window: { width: 640, height: 400, minWidth: 360, minHeight: 220 },
+  },
+  {
     id: 'settings',
     name: { en: 'Settings', fr: 'Réglages' },
     icon: { background: 'linear-gradient(180deg, #b7bcc6, #6e737d)', glyph: 'sliders' },
