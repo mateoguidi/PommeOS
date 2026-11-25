@@ -46,6 +46,15 @@ const en = {
   'lock.label': 'Lock Screen',
   'lock.unlock': 'Unlock',
 
+  'desktop.label': 'Desktop',
+  'desktop.icon': 'Icon',
+  'desktop.openFiles': 'Open Finder',
+  'desktop.openTerminal': 'Open Terminal',
+  'desktop.changeWallpaper': 'Change Wallpaper…',
+  'desktop.darkAppearance': 'Use Dark Appearance',
+  'desktop.lightAppearance': 'Use Light Appearance',
+  'desktop.selectAll': 'Select All',
+  'desktop.openItems': 'Open {count} Items',
   'desktop.showInFiles': 'Show in Finder',
 
   'dock.label': 'Dock',
@@ -293,6 +302,15 @@ const fr: Record<MessageKey, string> = {
   'lock.label': 'Écran verrouillé',
   'lock.unlock': 'Déverrouiller',
 
+  'desktop.label': 'Bureau',
+  'desktop.icon': 'Icône',
+  'desktop.openFiles': 'Ouvrir le Finder',
+  'desktop.openTerminal': 'Ouvrir Terminal',
+  'desktop.changeWallpaper': 'Changer le fond d’écran…',
+  'desktop.darkAppearance': 'Utiliser l’apparence sombre',
+  'desktop.lightAppearance': 'Utiliser l’apparence claire',
+  'desktop.selectAll': 'Tout sélectionner',
+  'desktop.openItems': 'Ouvrir {count} éléments',
   'desktop.showInFiles': 'Afficher dans le Finder',
 
   'dock.label': 'Dock',
