@@ -181,6 +181,8 @@ const en = {
   'wifi.latency': 'Latency',
   'wifi.limited': 'This browser doesn’t share connection details.',
 
+  'vscode.repo': 'Repository',
+  'vscode.openOnGitHub': 'Open on GitHub',
   'spotlight.label': 'Spotlight',
 
   'photos.library': 'Library',
@@ -426,6 +428,8 @@ const fr: Record<MessageKey, string> = {
   'wifi.latency': 'Latence',
   'wifi.limited': 'Ce navigateur ne partage pas les détails de la connexion.',
 
+  'vscode.repo': 'Dépôt',
+  'vscode.openOnGitHub': 'Ouvrir sur GitHub',
   'spotlight.label': 'Spotlight',
 
   'photos.library': 'Photothèque',

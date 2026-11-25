@@ -107,6 +107,15 @@ export const apps = [
     window: { width: 640, height: 400, minWidth: 360, minHeight: 220 },
   },
   {
+    id: 'vscode',
+    name: 'VS Code',
+    icon: { background: 'linear-gradient(180deg, #3ea6ff, #0065c2)', glyph: 'code' },
+    component: lazy(() => import('@/apps/vscode/VSCode')),
+    platforms: ['macos'],
+    dock: ['macos'],
+    window: { width: 1100, height: 700, minWidth: 600, minHeight: 400 },
+  },
+  {
     id: 'settings',
     name: { en: 'Settings', fr: 'Réglages' },
     icon: { background: 'linear-gradient(180deg, #b7bcc6, #6e737d)', glyph: 'sliders' },
