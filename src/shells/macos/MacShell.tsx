@@ -13,6 +13,8 @@ import { Dock } from './Dock'
 import { LockScreen } from './LockScreen'
 import { OffScreen, SleepScreen } from './PowerScreens'
 import { useWindowShortcuts } from './shortcuts'
+import { Spotlight } from './Spotlight'
+import { useSpotlight } from './spotlight'
 import { MenuBar } from './MenuBar'
 
 export default function MacShell() {
@@ -20,8 +22,20 @@ export default function MacShell() {
   const locked = useDesktop((s) => s.locked)
   const sleeping = useDesktop((s) => s.sleeping)
   const poweredOff = useDesktop((s) => s.poweredOff)
+  const spotlight = useSpotlight((s) => s.open)
   useWindowShortcuts()
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || (e.key.toLowerCase() !== 'k' && e.code !== 'Space')) return
+      const { booting, locked } = useDesktop.getState()
+      if (booting || locked) return
+      e.preventDefault()
+      useSpotlight.getState().toggle()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
   useLinkInterception()
 
   useEffect(() => {
@@ -61,6 +75,7 @@ export default function MacShell() {
           <Dock />
           <ContextMenu />
           <AppSwitcher />
+          <AnimatePresence>{spotlight && <Spotlight key="spotlight" />}</AnimatePresence>
         </div>
         <AnimatePresence>
           {locked && <LockScreen key="lock" active={!booting && !sleeping && !poweredOff} />}
