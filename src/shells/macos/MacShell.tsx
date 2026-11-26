@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 import { setAppLauncher } from '@/core/apps/launch'
+import type { AppId } from '@/core/apps/registry'
+import { setLinkHandler, useBrowser, useLinkInterception } from '@/core/links'
 import { Wallpaper } from '@/ui/Wallpaper'
 import { AppSwitcher } from './AppSwitcher'
 import { BootScreen } from './BootScreen'
@@ -20,7 +22,28 @@ export default function MacShell() {
   const poweredOff = useDesktop((s) => s.poweredOff)
   useWindowShortcuts()
 
-  useEffect(() => setAppLauncher((id) => useDesktop.getState().open(id)), [])
+  useLinkInterception()
+
+  useEffect(() => {
+    const restore = setLinkHandler((url) => {
+      useBrowser.getState().navigate(url)
+      useDesktop.getState().open('safari')
+    })
+    const restoreLauncher = setAppLauncher((id) => useDesktop.getState().open(id))
+    const onBlur = () =>
+      setTimeout(() => {
+        const frame = document.activeElement
+        if (!(frame instanceof HTMLIFrameElement)) return
+        const id = frame.closest<HTMLElement>('[data-window-id]')?.dataset.windowId
+        if (id) useDesktop.getState().focus(id as AppId)
+      })
+    window.addEventListener('blur', onBlur)
+    return () => {
+      restore()
+      restoreLauncher()
+      window.removeEventListener('blur', onBlur)
+    }
+  }, [])
 
   return (
     <MotionConfig reducedMotion="user">

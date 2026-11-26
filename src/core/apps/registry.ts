@@ -116,6 +116,15 @@ export const apps = [
     window: { width: 1100, height: 700, minWidth: 600, minHeight: 400 },
   },
   {
+    id: 'safari',
+    name: 'Safari',
+    icon: { background: 'linear-gradient(180deg, #8fe3ff, #1a8cff)', glyph: 'compass' },
+    component: lazy(() => import('@/apps/safari/Safari')),
+    platforms: both,
+    dock: both,
+    window: { width: 1000, height: 640, minWidth: 480, minHeight: 360 },
+  },
+  {
     id: 'settings',
     name: { en: 'Settings', fr: 'Réglages' },
     icon: { background: 'linear-gradient(180deg, #b7bcc6, #6e737d)', glyph: 'sliders' },

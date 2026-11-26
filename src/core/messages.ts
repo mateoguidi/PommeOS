@@ -97,6 +97,14 @@ const en = {
   'files.deleteNow': 'Delete Immediately…',
   'files.confirmDelete': '“{name}” will be deleted immediately. You can’t undo this action.',
 
+  'safari.reload': 'Reload',
+  'safari.home': 'Home',
+  'safari.address': 'Address',
+  'safari.placeholder': 'Search or enter website name',
+  'safari.newTab': 'Open in New Tab',
+  'safari.blockedTitle': "{host} can't be shown here",
+  'safari.blockedBody': "This site doesn't allow other pages to display it. Open it in a new browser tab instead.",
+
   'resume.download': 'Download',
   'resume.label': "{name}'s resume",
   'resume.noViewer': "This browser can't show PDFs inline.",
@@ -352,6 +360,14 @@ const fr: Record<MessageKey, string> = {
   'files.putBack': 'Remettre',
   'files.deleteNow': 'Supprimer immédiatement…',
   'files.confirmDelete': '« {name} » sera supprimé immédiatement. Cette action est irréversible.',
+
+  'safari.reload': 'Actualiser',
+  'safari.home': 'Accueil',
+  'safari.address': 'Adresse',
+  'safari.placeholder': 'Rechercher ou saisir le nom d’un site',
+  'safari.newTab': 'Ouvrir dans un nouvel onglet',
+  'safari.blockedTitle': '{host} ne peut pas être affiché ici',
+  'safari.blockedBody': 'Ce site n’autorise pas d’autres pages à l’afficher. Ouvrez-le plutôt dans un nouvel onglet.',
 
   'resume.download': 'Télécharger',
   'resume.label': 'CV de {name}',
