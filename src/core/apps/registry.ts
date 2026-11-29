@@ -98,6 +98,15 @@ export const apps = [
     window: { width: 240, height: 400, resizable: false, minimalTitlebar: true },
   },
   {
+    id: 'weather',
+    name: { en: 'Weather', fr: 'Météo' },
+    icon: { background: 'linear-gradient(180deg, #5ab4ff, #1f6fd8)', glyph: 'cloudSun' },
+    component: lazy(() => import('@/apps/weather/Weather')),
+    platforms: both,
+    dock: [],
+    window: { width: 420, height: 560, minWidth: 340, minHeight: 440 },
+  },
+  {
     id: 'terminal',
     name: 'Terminal',
     icon: { background: 'linear-gradient(180deg, #4a4a4f, #1c1c1e)', glyph: 'terminal' },
