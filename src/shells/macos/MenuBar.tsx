@@ -20,6 +20,13 @@ interface MenuDefinition {
   items: MenuEntry[]
 }
 
+function switchToIOS() {
+  const url = new URL(window.location.href)
+  url.searchParams.delete('os')
+  window.history.replaceState(null, '', url)
+  useSettings.getState().setOSOverride('ios')
+}
+
 function useMenus(): MenuDefinition[] {
   const windows = useDesktop((s) => s.windows)
   const focusedId = useDesktop((s) => s.focusedId)
@@ -44,6 +51,7 @@ function useMenus(): MenuDefinition[] {
         { label: t('menu.aboutSite'), onSelect: () => open('about') },
         'separator',
         { label: t('menu.settings'), shortcut: shortcutLabel(','), onSelect: () => open('settings') },
+        { label: t('menu.switchToIOS'), onSelect: switchToIOS },
         'separator',
         { label: t('menu.sleep'), onSelect: sleep },
         { label: t('menu.restart'), onSelect: restart },
