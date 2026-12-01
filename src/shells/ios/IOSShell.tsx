@@ -9,18 +9,32 @@ import { useViewport } from '@/core/useViewport'
 import { ContextMenu } from '@/ui/ContextMenu'
 import { Wallpaper } from '@/ui/Wallpaper'
 import { AppView } from './AppView'
+import { ControlCenter } from './ControlCenter'
 import { HomeScreen } from './HomeScreen'
 import { LockScreen } from './LockScreen'
 import { NotificationBanner } from './NotificationBanner'
 import { StatusBar } from './StatusBar'
 import { coverSpring, usePhone } from './store'
 
+function Brightness() {
+  const brightness = usePhone((s) => s.brightness)
+  if (brightness >= 1) return null
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 z-[60] bg-black"
+      style={{ opacity: (1 - brightness) * 0.8 }}
+    />
+  )
+}
+
 export default function IOSShell() {
-  const { locked, openId, origin } = usePhone(
+  const { locked, openId, origin, controlCenter } = usePhone(
     useShallow((s) => ({
       locked: s.locked,
       openId: s.openId,
       origin: s.origin,
+      controlCenter: s.controlCenter,
     })),
   )
   const welcomed = useRef(false)
@@ -81,8 +95,9 @@ export default function IOSShell() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      const { openId, goHome } = usePhone.getState()
-      if (openId) goHome()
+      const { controlCenter, openId, setControlCenter, goHome } = usePhone.getState()
+      if (controlCenter) setControlCenter(false)
+      else if (openId) goHome()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -92,17 +107,19 @@ export default function IOSShell() {
     <MotionConfig reducedMotion="user">
       <div className="relative isolate h-dvh w-screen overflow-hidden">
         <Wallpaper />
-        <div inert={locked} className="contents">
+        <div inert={locked || controlCenter} className="contents">
           <HomeScreen appOpen={openId !== null} />
           <AnimatePresence>{openId && <AppView key={openId} id={openId} origin={origin} />}</AnimatePresence>
           <ContextMenu />
         </div>
         {(locked || pulling) && <LockScreen coverY={coverY} />}
+        <AnimatePresence>{controlCenter && <ControlCenter key="control-center" />}</AnimatePresence>
         <NotificationBanner />
+        <Brightness />
         <StatusBar
-          overApp={openId !== null && !locked}
+          overApp={openId !== null && !locked && !controlCenter}
           showTime={!locked && !pulling}
-          onPull={locked ? undefined : pull}
+          onPull={locked || controlCenter ? undefined : pull}
         />
       </div>
     </MotionConfig>
