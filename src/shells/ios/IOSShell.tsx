@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, animate, MotionConfig, useMotionValue } from 'motion/react'
+import { AnimatePresence, animate, motion, MotionConfig, useMotionValue } from 'motion/react'
 import { useShallow } from 'zustand/react/shallow'
 import { setAppLauncher } from '@/core/apps/launch'
 import { t } from '@/core/i18n'
@@ -8,6 +8,7 @@ import { notify, useNotifications } from '@/core/notifications'
 import { useViewport } from '@/core/useViewport'
 import { ContextMenu } from '@/ui/ContextMenu'
 import { Wallpaper } from '@/ui/Wallpaper'
+import { AppSwitcher } from './AppSwitcher'
 import { AppView } from './AppView'
 import { ControlCenter } from './ControlCenter'
 import { HomeScreen } from './HomeScreen'
@@ -29,12 +30,13 @@ function Brightness() {
 }
 
 export default function IOSShell() {
-  const { locked, openId, origin, controlCenter } = usePhone(
+  const { locked, openId, origin, controlCenter, switcher } = usePhone(
     useShallow((s) => ({
       locked: s.locked,
       openId: s.openId,
       origin: s.origin,
       controlCenter: s.controlCenter,
+      switcher: s.switcher,
     })),
   )
   const welcomed = useRef(false)
@@ -95,8 +97,9 @@ export default function IOSShell() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      const { controlCenter, openId, setControlCenter, goHome } = usePhone.getState()
+      const { controlCenter, switcher, openId, setControlCenter, setSwitcher, goHome } = usePhone.getState()
       if (controlCenter) setControlCenter(false)
+      else if (switcher) setSwitcher(false)
       else if (openId) goHome()
     }
     window.addEventListener('keydown', onKeyDown)
@@ -110,6 +113,14 @@ export default function IOSShell() {
         <div inert={locked || controlCenter} className="contents">
           <HomeScreen appOpen={openId !== null} />
           <AnimatePresence>{openId && <AppView key={openId} id={openId} origin={origin} />}</AnimatePresence>
+          {!openId && !switcher && (
+            <motion.div
+              aria-hidden
+              onPanEnd={(_, info) => info.offset.y < -60 && usePhone.getState().setSwitcher(true)}
+              className="absolute inset-x-0 bottom-0 z-20 h-3 touch-none"
+            />
+          )}
+          <AnimatePresence>{switcher && <AppSwitcher key="switcher" />}</AnimatePresence>
           <ContextMenu />
         </div>
         {(locked || pulling) && <LockScreen coverY={coverY} />}
@@ -117,7 +128,7 @@ export default function IOSShell() {
         <NotificationBanner />
         <Brightness />
         <StatusBar
-          overApp={openId !== null && !locked && !controlCenter}
+          overApp={openId !== null && !locked && !controlCenter && !switcher}
           showTime={!locked && !pulling}
           onPull={locked || controlCenter ? undefined : pull}
         />
