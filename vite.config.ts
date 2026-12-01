@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // GitHub Pages serves the site from /<repository name>/; the deploy workflow sets BASE_PATH.
+  // Served from the root of pommeos.mateoguidi.fr; set BASE_PATH to build for a subpath.
   base: process.env.BASE_PATH ?? '/',
   plugins: [react(), tailwindcss()],
   resolve: {

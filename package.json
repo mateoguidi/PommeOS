@@ -4,7 +4,7 @@
   "description": "A showcase project: a macOS desktop on computers and an iOS home screen on phones, built in the browser with React and TypeScript.",
   "author": "Mateo Guidi (https://mateoguidi.fr)",
   "license": "MIT",
-  "homepage": "https://mateoguidi.github.io/PommeOS/",
+  "homepage": "https://pommeos.mateoguidi.fr/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mateoguidi/PommeOS.git"
