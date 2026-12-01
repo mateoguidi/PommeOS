@@ -1,6 +1,26 @@
 {
   "name": "pommeos",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "A showcase project: a macOS desktop on computers and an iOS home screen on phones, built in the browser with React and TypeScript.",
+  "author": "Mateo Guidi (https://mateoguidi.fr)",
+  "license": "MIT",
+  "homepage": "https://mateoguidi.github.io/PommeOS/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mateoguidi/PommeOS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mateoguidi/PommeOS/issues"
+  },
+  "keywords": [
+    "macos",
+    "ios",
+    "react",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "showcase"
+  ],
   "private": true,
   "type": "module",
   "engines": {
